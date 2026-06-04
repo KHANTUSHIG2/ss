@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
+  title: 'Математикийн Тест - Та дунд ангийн хүүхдээс ухаантай юу?',
+  description: 'Монгол эцэг эхчүүдэд зориулсан математикийн тест. Та дунд болон ахлах ангийн сурагчдаас ухаантай эсэхээ шалгаарай!',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -31,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="mn" className="bg-background">
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
