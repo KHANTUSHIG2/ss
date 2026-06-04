@@ -208,26 +208,30 @@ export default function Page() {
         animate={{ opacity: 1 }}
         transition={{ delay: 1 }}
       >
-        {[...Array(6)].map((_, i) => (
+        {[
+          { symbol: '∑', x: '10%', y: '20%', duration: 25 },
+          { symbol: '∫', x: '85%', y: '15%', duration: 28 },
+          { symbol: 'π', x: '25%', y: '70%', duration: 22 },
+          { symbol: '√', x: '75%', y: '60%', duration: 30 },
+          { symbol: '∞', x: '50%', y: '40%', duration: 26 },
+          { symbol: 'Δ', x: '15%', y: '85%', duration: 24 },
+        ].map((item, i) => (
           <motion.div
             key={i}
-            className="absolute text-6xl opacity-10"
-            initial={{
-              x: Math.random() * 100 + '%',
-              y: Math.random() * 100 + '%',
-              rotate: Math.random() * 360,
-            }}
+            className="absolute text-6xl opacity-10 text-primary"
+            style={{ left: item.x, top: item.y }}
             animate={{
-              y: [null, '-100%'],
-              rotate: [null, Math.random() * 360],
+              y: [0, -20, 0],
+              rotate: [0, 10, -10, 0],
             }}
             transition={{
-              duration: 20 + Math.random() * 10,
+              duration: item.duration,
               repeat: Infinity,
               delay: i * 2,
+              ease: 'easeInOut',
             }}
           >
-            {['∑', '∫', 'π', '√', '∞', 'Δ'][i]}
+            {item.symbol}
           </motion.div>
         ))}
       </motion.div>
