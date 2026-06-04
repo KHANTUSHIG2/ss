@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import confetti from 'canvas-confetti'
 import { useEffect } from 'react'
+import { AnimatedBackground } from '@/components/animated-background'
 
 interface ResultsScreenProps {
   score: number
@@ -78,11 +79,14 @@ export function ResultsScreen({
   }, [percentage])
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="flex flex-col items-center justify-center min-h-screen p-6 text-center"
-    >
+    <div className="min-h-screen relative">
+      <AnimatedBackground />
+      
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="flex flex-col items-center justify-center min-h-screen p-6 text-center relative z-10"
+      >
       <motion.div
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
@@ -92,66 +96,67 @@ export function ResultsScreen({
         {verdict.emoji}
       </motion.div>
 
-      <motion.div
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.3 }}
-        className="bg-card rounded-3xl p-8 shadow-xl border-2 border-border max-w-md w-full"
-      >
-        <h2 className="text-2xl font-bold text-foreground mb-4">
-          Таны үр дүн
-        </h2>
-
-        <div className="relative mb-6">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: 'spring', delay: 0.4 }}
-            className="size-32 mx-auto rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center"
-          >
-            <span className="text-4xl font-bold text-white">
-              {score}/{total}
-            </span>
-          </motion.div>
-        </div>
-
         <motion.div
-          initial={{ width: 0 }}
-          animate={{ width: `${percentage}%` }}
-          transition={{ duration: 1, delay: 0.5 }}
-          className="h-4 bg-gradient-to-r from-primary to-accent rounded-full mb-4"
-          style={{ maxWidth: '100%' }}
-        />
-
-        <p className="text-lg text-muted-foreground mb-2">
-          {level === 'middle' ? 'Дунд анги (6-9)' : 'Ахлах анги (10-12)'}
-        </p>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
-          className="text-xl font-semibold text-foreground mb-8"
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className="bg-[#1E0A3C]/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl border-2 border-purple-500/30 max-w-md w-full"
         >
-          {verdict.message}
-        </motion.p>
+          <h2 className="text-2xl font-bold text-white mb-4">
+            Таны үр дүн
+          </h2>
 
-        <div className="flex flex-col gap-3">
-          <Button
-            onClick={onRetry}
-            className="w-full h-14 text-lg font-semibold rounded-xl"
+          <div className="relative mb-6">
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ type: 'spring', delay: 0.4 }}
+              className="size-32 mx-auto rounded-full bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center shadow-lg shadow-purple-500/30"
+            >
+              <span className="text-4xl font-bold text-white">
+                {score}/{total}
+              </span>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{ width: `${percentage}%` }}
+            transition={{ duration: 1, delay: 0.5 }}
+            className="h-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full mb-4"
+            style={{ maxWidth: '100%' }}
+          />
+
+          <p className="text-lg text-purple-300/80 mb-2">
+            {level === 'middle' ? 'Дунд анги (6-9)' : 'Ахлах анги (10-12)'}
+          </p>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.7 }}
+            className="text-xl font-semibold text-white mb-8"
           >
-            Дахин оролдох
-          </Button>
-          <Button
-            onClick={onHome}
-            variant="outline"
-            className="w-full h-14 text-lg font-semibold rounded-xl"
-          >
-            Нүүр хуудас
-          </Button>
-        </div>
+            {verdict.message}
+          </motion.p>
+
+          <div className="flex flex-col gap-3">
+            <Button
+              onClick={onRetry}
+              className="w-full h-14 text-lg font-semibold rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500"
+            >
+              Дахин оролдох
+            </Button>
+            <Button
+              onClick={onHome}
+              variant="outline"
+              className="w-full h-14 text-lg font-semibold rounded-xl border-purple-500/30 text-purple-200 hover:bg-purple-500/20 hover:text-white"
+            >
+              Нүүр хуудас
+            </Button>
+          </div>
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   )
 }

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { QuizScreen } from '@/components/quiz-screen'
 import { AdminPanel } from '@/components/admin-panel'
+import { AnimatedBackground } from '@/components/animated-background'
 
 type Screen = 'landing' | 'quiz' | 'admin'
 type Level = 'middle' | 'high'
@@ -30,12 +31,14 @@ export default function Page() {
   }
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-b from-background via-background to-secondary/30 overflow-hidden">
+    <main className="min-h-screen flex flex-col items-center justify-center p-6 overflow-hidden relative">
+      <AnimatedBackground />
+      
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="w-full max-w-lg text-center"
+        className="w-full max-w-lg text-center relative z-10"
       >
         <motion.div
           initial={{ scale: 0 }}
@@ -67,10 +70,10 @@ export default function Page() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="text-3xl md:text-4xl font-bold text-foreground mb-4 leading-tight"
+          className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight drop-shadow-lg"
         >
           Та дунд ангийн хүүхдээс{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300">
             ухаантай
           </span>{' '}
           юу?
@@ -80,7 +83,7 @@ export default function Page() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="text-lg text-muted-foreground mb-8"
+          className="text-lg text-purple-200/80 mb-8"
         >
           Математикийн мэдлэгээ шалгаж, хүүхдүүдтэйгээ өрсөлдөөрэй!
         </motion.p>
@@ -93,7 +96,7 @@ export default function Page() {
         >
           <Button
             onClick={() => setShowLevelDialog(true)}
-            className="w-full h-16 text-xl font-bold rounded-2xl bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity shadow-xl shadow-primary/30"
+            className="w-full h-16 text-xl font-bold rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 transition-all shadow-xl shadow-purple-500/30 border border-purple-400/30"
           >
             <motion.span
               animate={{ scale: [1, 1.05, 1] }}
@@ -106,7 +109,7 @@ export default function Page() {
           <Button
             variant="ghost"
             onClick={() => setScreen('admin')}
-            className="w-full text-muted-foreground hover:text-foreground"
+            className="w-full text-purple-300/70 hover:text-purple-200 hover:bg-purple-500/10"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -131,29 +134,29 @@ export default function Page() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7 }}
-          className="mt-12 flex justify-center gap-6 text-muted-foreground"
+          className="mt-12 flex justify-center gap-6 text-purple-300/60"
         >
           <div className="text-center">
-            <div className="text-2xl font-bold text-foreground">20+</div>
+            <div className="text-2xl font-bold text-white">20+</div>
             <div className="text-sm">Асуултууд</div>
           </div>
-          <div className="h-10 w-px bg-border" />
+          <div className="h-10 w-px bg-purple-500/30" />
           <div className="text-center">
-            <div className="text-2xl font-bold text-foreground">2</div>
+            <div className="text-2xl font-bold text-white">2</div>
             <div className="text-sm">Түвшин</div>
           </div>
-          <div className="h-10 w-px bg-border" />
+          <div className="h-10 w-px bg-purple-500/30" />
           <div className="text-center">
-            <div className="text-2xl font-bold text-foreground">100%</div>
+            <div className="text-2xl font-bold text-white">100%</div>
             <div className="text-sm">Хөгжилтэй</div>
           </div>
         </motion.div>
       </motion.div>
 
       <Dialog open={showLevelDialog} onOpenChange={setShowLevelDialog}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-md bg-[#1E0A3C]/95 backdrop-blur-xl border-purple-500/30">
           <DialogHeader>
-            <DialogTitle className="text-center text-xl">
+            <DialogTitle className="text-center text-xl text-white">
               Түвшин сонгоно уу
             </DialogTitle>
           </DialogHeader>
@@ -163,15 +166,15 @@ export default function Page() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 onClick={() => handleStartQuiz('middle')}
-                className="w-full p-6 rounded-2xl border-2 border-border hover:border-primary hover:bg-primary/5 transition-colors text-left"
+                className="w-full p-6 rounded-2xl border-2 border-purple-500/30 hover:border-purple-400 hover:bg-purple-500/10 transition-colors text-left"
               >
                 <div className="flex items-center gap-4">
-                  <div className="size-14 rounded-xl bg-blue-100 flex items-center justify-center text-3xl">
+                  <div className="size-14 rounded-xl bg-purple-900/50 flex items-center justify-center text-3xl">
                     📚
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold">Дунд анги</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <h3 className="text-lg font-bold text-white">Дунд анги</h3>
+                    <p className="text-sm text-purple-300/70">
                       6-9 дүгээр анги (бага хэцүү)
                     </p>
                   </div>
@@ -183,15 +186,15 @@ export default function Page() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 }}
                 onClick={() => handleStartQuiz('high')}
-                className="w-full p-6 rounded-2xl border-2 border-border hover:border-primary hover:bg-primary/5 transition-colors text-left"
+                className="w-full p-6 rounded-2xl border-2 border-purple-500/30 hover:border-purple-400 hover:bg-purple-500/10 transition-colors text-left"
               >
                 <div className="flex items-center gap-4">
-                  <div className="size-14 rounded-xl bg-orange-100 flex items-center justify-center text-3xl">
+                  <div className="size-14 rounded-xl bg-purple-900/50 flex items-center justify-center text-3xl">
                     🎓
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold">Ахлах анги</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <h3 className="text-lg font-bold text-white">Ахлах анги</h3>
+                    <p className="text-sm text-purple-300/70">
                       10-12 дугаар анги (хэцүү)
                     </p>
                   </div>
@@ -201,40 +204,6 @@ export default function Page() {
           </div>
         </DialogContent>
       </Dialog>
-
-      <motion.div
-        className="fixed inset-0 pointer-events-none -z-10 overflow-hidden"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-      >
-        {[
-          { symbol: '∑', x: '10%', y: '20%', duration: 25 },
-          { symbol: '∫', x: '85%', y: '15%', duration: 28 },
-          { symbol: 'π', x: '25%', y: '70%', duration: 22 },
-          { symbol: '√', x: '75%', y: '60%', duration: 30 },
-          { symbol: '∞', x: '50%', y: '40%', duration: 26 },
-          { symbol: 'Δ', x: '15%', y: '85%', duration: 24 },
-        ].map((item, i) => (
-          <motion.div
-            key={i}
-            className="absolute text-6xl opacity-10 text-primary"
-            style={{ left: item.x, top: item.y }}
-            animate={{
-              y: [0, -20, 0],
-              rotate: [0, 10, -10, 0],
-            }}
-            transition={{
-              duration: item.duration,
-              repeat: Infinity,
-              delay: i * 2,
-              ease: 'easeInOut',
-            }}
-          >
-            {item.symbol}
-          </motion.div>
-        ))}
-      </motion.div>
     </main>
   )
 }

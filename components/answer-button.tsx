@@ -41,19 +41,19 @@ export function AnswerButton({
       className={cn(
         'w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 transition-colors duration-200',
         state === 'idle' &&
-          'bg-card border-border hover:border-primary/50 hover:bg-secondary/50',
-        state === 'selected' && 'bg-secondary border-primary',
+          'bg-[#1E0A3C]/70 backdrop-blur-sm border-purple-500/30 hover:border-purple-400 hover:bg-purple-500/20 text-white',
+        state === 'selected' && 'bg-purple-500/30 border-purple-400 text-white',
         state === 'correct' &&
-          'bg-emerald-100 border-emerald-500 text-emerald-800',
-        state === 'wrong' && 'bg-red-100 border-red-500 text-red-800',
+          'bg-emerald-500/30 border-emerald-400 text-emerald-200',
+        state === 'wrong' && 'bg-red-500/30 border-red-400 text-red-200',
         disabled && 'cursor-not-allowed opacity-80'
       )}
     >
       <span
         className={cn(
           'size-10 rounded-lg flex items-center justify-center font-bold text-lg shrink-0',
-          state === 'idle' && 'bg-primary/10 text-primary',
-          state === 'selected' && 'bg-primary text-primary-foreground',
+          state === 'idle' && 'bg-purple-500/30 text-purple-200',
+          state === 'selected' && 'bg-purple-500 text-white',
           state === 'correct' && 'bg-emerald-500 text-white',
           state === 'wrong' && 'bg-red-500 text-white'
         )}

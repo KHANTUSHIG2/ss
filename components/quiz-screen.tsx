@@ -10,6 +10,7 @@ import { AnswerButton } from '@/components/answer-button'
 import { StreakDisplay } from '@/components/streak-display'
 import { FeedbackMessage } from '@/components/feedback-message'
 import { ResultsScreen } from '@/components/results-screen'
+import { AnimatedBackground } from '@/components/animated-background'
 import { getStoredQuestions, shuffleArray, type Question } from '@/lib/questions'
 
 interface QuizScreenProps {
@@ -127,13 +128,15 @@ export function QuizScreen({ level, onBack }: QuizScreenProps) {
   const labels = ['A', 'B', 'C', 'D']
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <header className="sticky top-0 bg-background/80 backdrop-blur-sm border-b border-border p-4 z-10">
+    <div className="min-h-screen flex flex-col relative">
+      <AnimatedBackground />
+      
+      <header className="sticky top-0 bg-[#1E0A3C]/80 backdrop-blur-sm border-b border-purple-500/30 p-4 z-10">
         <div className="max-w-2xl mx-auto flex items-center gap-4">
           <Button
             variant="ghost"
             onClick={onBack}
-            className="shrink-0"
+            className="shrink-0 text-purple-200 hover:text-white hover:bg-purple-500/20"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -153,13 +156,13 @@ export function QuizScreen({ level, onBack }: QuizScreenProps) {
           <div className="flex-1">
             <Progress value={progress} className="h-3" />
           </div>
-          <span className="text-sm font-medium text-muted-foreground shrink-0">
+          <span className="text-sm font-medium text-purple-300 shrink-0">
             {currentIndex + 1}/{questions.length}
           </span>
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col items-center justify-center p-6">
+      <main className="flex-1 flex flex-col items-center justify-center p-6 relative z-10">
         <div className="w-full max-w-2xl">
           <AnimatePresence mode="wait">
             <motion.div
@@ -170,14 +173,14 @@ export function QuizScreen({ level, onBack }: QuizScreenProps) {
               className="space-y-8"
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-muted-foreground bg-secondary px-3 py-1 rounded-full">
+                <span className="text-sm font-medium text-purple-300 bg-purple-500/20 px-3 py-1 rounded-full border border-purple-500/30">
                   {level === 'middle' ? 'Дунд анги' : 'Ахлах анги'}
                 </span>
                 <StreakDisplay streak={streak} />
               </div>
 
-              <div className="bg-card rounded-2xl p-8 shadow-lg border-2 border-border">
-                <h2 className="text-2xl md:text-3xl font-bold text-center text-foreground">
+              <div className="bg-[#1E0A3C]/90 backdrop-blur-sm rounded-2xl p-8 shadow-lg border-2 border-purple-500/30">
+                <h2 className="text-2xl md:text-3xl font-bold text-center text-white">
                   <MathDisplay math={currentQuestion.question} display />
                 </h2>
               </div>

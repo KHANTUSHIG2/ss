@@ -132,3 +132,36 @@
     @apply font-sans;
   }
 }
+
+/* Animated gradient background */
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+    background-color: #0F0520;
+  }
+  25% {
+    background-position: 50% 50%;
+    background-color: #1E0A3C;
+  }
+  50% {
+    background-position: 100% 50%;
+    background-color: #2D1B69;
+  }
+  75% {
+    background-position: 50% 50%;
+    background-color: #1a0533;
+  }
+}
+
+.animated-gradient {
+  background: linear-gradient(
+    135deg,
+    #0F0520 0%,
+    #1E0A3C 25%,
+    #2D1B69 50%,
+    #1a0533 75%,
+    #0F0520 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease-in-out infinite;
+}

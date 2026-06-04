@@ -31,8 +31,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="mn" className="bg-background">
-      <body className="font-sans antialiased">
+    <html lang="mn">
+      <body className="font-sans antialiased bg-[#0F0520]">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
