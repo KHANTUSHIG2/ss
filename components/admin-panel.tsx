@@ -7,8 +7,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { MathDisplay } from '@/components/math-display'
 import {
-  getStoredQuestions,
-  saveQuestions,
+  fetchQuestions,
+  createQuestion,
+  updateQuestion,
+  deleteQuestion,
   type Question,
 } from '@/lib/questions'
 
@@ -23,6 +25,7 @@ export function AdminPanel({ onBack }: AdminPanelProps) {
   const [pin, setPin] = useState('')
   const [error, setError] = useState('')
   const [questions, setQuestions] = useState<Question[]>([])
+  const [loading, setLoading] = useState(true)
   const [filterLevel, setFilterLevel] = useState<'all' | 'middle' | 'high'>('all')
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
   const [editingQuestion, setEditingQuestion] = useState<Question | null>(null)
@@ -35,7 +38,10 @@ export function AdminPanel({ onBack }: AdminPanelProps) {
   })
 
   useEffect(() => {
-    setQuestions(getStoredQuestions())
+    fetchQuestions()
+      .then(setQuestions)
+      .catch(() => setError('Асуултуудыг ачаалахад алдаа гарлаа'))
+      .finally(() => setLoading(false))
   }, [])
 
   const handleLogin = () => {
@@ -57,7 +63,7 @@ export function AdminPanel({ onBack }: AdminPanelProps) {
     setEditingQuestion(null)
   }, [])
 
-  const handleSaveQuestion = () => {
+  const handleSaveQuestion = async () => {
     if (!newQuestion.question.trim()) {
       return
     }
@@ -65,32 +71,30 @@ export function AdminPanel({ onBack }: AdminPanelProps) {
       return
     }
 
-    if (editingQuestion) {
-      const updated = questions.map((q) =>
-        q.id === editingQuestion.id
-          ? { ...editingQuestion, ...newQuestion }
-          : q
-      )
-      setQuestions(updated)
-      saveQuestions(updated)
-    } else {
-      const newQ: Question = {
-        id: Date.now().toString(),
-        ...newQuestion,
+    try {
+      if (editingQuestion) {
+        const updated = await updateQuestion(editingQuestion.id, newQuestion)
+        setQuestions((prev) =>
+          prev.map((q) => (q.id === editingQuestion.id ? updated : q))
+        )
+      } else {
+        const created = await createQuestion(newQuestion)
+        setQuestions((prev) => [...prev, created])
       }
-      const updated = [...questions, newQ]
-      setQuestions(updated)
-      saveQuestions(updated)
+      resetForm()
+      setIsAddDialogOpen(false)
+    } catch {
+      setError('Асуулт хадгалахад алдаа гарлаа')
     }
-
-    resetForm()
-    setIsAddDialogOpen(false)
   }
 
-  const handleDeleteQuestion = (id: string) => {
-    const updated = questions.filter((q) => q.id !== id)
-    setQuestions(updated)
-    saveQuestions(updated)
+  const handleDeleteQuestion = async (id: string) => {
+    try {
+      await deleteQuestion(id)
+      setQuestions((prev) => prev.filter((q) => q.id !== id))
+    } catch {
+      setError('Асуулт устгахад алдаа гарлаа')
+    }
   }
 
   const handleEditQuestion = (question: Question) => {
@@ -324,6 +328,12 @@ export function AdminPanel({ onBack }: AdminPanelProps) {
       </header>
 
       <main className="max-w-4xl mx-auto p-6">
+        {loading ? (
+          <div className="flex items-center justify-center py-20">
+            <div className="size-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+          </div>
+        ) : (
+        <>
         <div className="flex gap-2 mb-6">
           {(['all', 'middle', 'high'] as const).map((level) => (
             <button
@@ -449,6 +459,8 @@ export function AdminPanel({ onBack }: AdminPanelProps) {
             ))}
           </div>
         </AnimatePresence>
+        </>
+        )}
       </main>
     </div>
   )

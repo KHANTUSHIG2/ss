@@ -11,7 +11,7 @@ import { StreakDisplay } from '@/components/streak-display'
 import { FeedbackMessage } from '@/components/feedback-message'
 import { ResultsScreen } from '@/components/results-screen'
 import { AnimatedBackground } from '@/components/animated-background'
-import { getStoredQuestions, shuffleArray, type Question } from '@/lib/questions'
+import { fetchQuestions, shuffleArray, type Question } from '@/lib/questions'
 
 interface QuizScreenProps {
   level: 'middle' | 'high'
@@ -31,12 +31,18 @@ export function QuizScreen({ level, onBack }: QuizScreenProps) {
   const [isAnswered, setIsAnswered] = useState(false)
   const [showResults, setShowResults] = useState(false)
 
-  useEffect(() => {
-    const allQuestions = getStoredQuestions()
-    const filtered = allQuestions.filter((q) => q.level === level)
-    const shuffled = shuffleArray(filtered).slice(0, 10)
-    setQuestions(shuffled)
+  const loadQuestions = useCallback(() => {
+    fetchQuestions(level)
+      .then((filtered) => {
+        const shuffled = shuffleArray(filtered).slice(0, 10)
+        setQuestions(shuffled)
+      })
+      .catch(() => setQuestions([]))
   }, [level])
+
+  useEffect(() => {
+    loadQuestions()
+  }, [loadQuestions])
 
   const currentQuestion = questions[currentIndex]
   const progress = questions.length > 0 ? ((currentIndex) / questions.length) * 100 : 0
@@ -95,10 +101,7 @@ export function QuizScreen({ level, onBack }: QuizScreenProps) {
         total={questions.length}
         level={level}
         onRetry={() => {
-          const allQuestions = getStoredQuestions()
-          const filtered = allQuestions.filter((q) => q.level === level)
-          const shuffled = shuffleArray(filtered).slice(0, 10)
-          setQuestions(shuffled)
+          loadQuestions()
           setCurrentIndex(0)
           setScore(0)
           setStreak(0)

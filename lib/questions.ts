@@ -151,21 +151,51 @@ export const defaultQuestions: Question[] = [
   },
 ]
 
-export function getStoredQuestions(): Question[] {
-  if (typeof window === 'undefined') return defaultQuestions
-  const stored = localStorage.getItem('mathQuizQuestions')
-  if (stored) {
-    try {
-      return JSON.parse(stored)
-    } catch {
-      return defaultQuestions
-    }
-  }
-  return defaultQuestions
+export async function fetchQuestions(level?: 'middle' | 'high'): Promise<Question[]> {
+  const url = level ? `/api/questions?level=${level}` : '/api/questions'
+  const res = await fetch(url)
+  if (!res.ok) throw new Error('Failed to fetch questions')
+  return res.json()
 }
 
-export function saveQuestions(questions: Question[]) {
-  localStorage.setItem('mathQuizQuestions', JSON.stringify(questions))
+export async function createQuestion(
+  data: Omit<Question, 'id'>
+): Promise<Question> {
+  const res = await fetch('/api/questions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      question: data.question,
+      choices: data.choices,
+      correctIndex: data.correctIndex,
+      level: data.level,
+    }),
+  })
+  if (!res.ok) throw new Error('Failed to create question')
+  return res.json()
+}
+
+export async function updateQuestion(
+  id: string,
+  data: Omit<Question, 'id'>
+): Promise<Question> {
+  const res = await fetch(`/api/questions/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      question: data.question,
+      choices: data.choices,
+      correctIndex: data.correctIndex,
+      level: data.level,
+    }),
+  })
+  if (!res.ok) throw new Error('Failed to update question')
+  return res.json()
+}
+
+export async function deleteQuestion(id: string): Promise<void> {
+  const res = await fetch(`/api/questions/${id}`, { method: 'DELETE' })
+  if (!res.ok) throw new Error('Failed to delete question')
 }
 
 export function shuffleArray<T>(array: T[]): T[] {
